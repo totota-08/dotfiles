@@ -6,7 +6,8 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 # 元の設定が見つからないときは止める（--delete で中身を消してしまわないように）
-for src in ~/.config/wezterm ~/.config/nvim ~/.config/starship.toml; do
+for src in ~/.config/wezterm ~/.config/nvim ~/.config/starship.toml \
+           ~/.config/yabai ~/.yabairc ~/.skhdrc; do
   [ -e "$src" ] || { echo "見つからない: $src" >&2; exit 1; }
 done
 
@@ -14,6 +15,10 @@ rsync -a --delete --exclude '.DS_Store' ~/.config/wezterm/ wezterm/
 rsync -a --delete --exclude '.DS_Store' ~/.config/nvim/ nvim/
 mkdir -p starship
 cp ~/.config/starship.toml starship/starship.toml
+mkdir -p yabai skhd
+rsync -a --delete --exclude '.DS_Store' ~/.config/yabai/ yabai/scripts/
+cp ~/.yabairc yabai/yabairc
+cp ~/.skhdrc skhd/skhdrc
 
 git add -A
 if git diff --cached --quiet; then

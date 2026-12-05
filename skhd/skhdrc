@@ -1,0 +1,195 @@
+#  NOTE(koekeishiya): A list of all built-in modifier and literal keywords can
+#                     be found at https://github.com/koekeishiya/skhd/issues/1
+#
+#                     A hotkey is written according to the following rules:
+#
+#                       hotkey       = <mode> '<' <action> | <action>
+#
+#                       mode         = 'name of mode' | <mode> ',' <mode>
+#
+#                       action       = <keysym> '[' <proc_map_lst> ']' | <keysym> '->' '[' <proc_map_lst> ']'
+#                                      <keysym> ':' <command>          | <keysym> '->' ':' <command>
+#                                      <keysym> ';' <mode>             | <keysym> '->' ';' <mode>
+#
+#                       keysym       = <mod> '-' <key> | <key>
+#
+#                       mod          = 'modifier keyword' | <mod> '+' <mod>
+#
+#                       key          = <literal> | <keycode>
+#
+#                       literal      = 'single letter or built-in keyword'
+#
+#                       keycode      = 'apple keyboard kVK_<Key> values (0x3C)'
+#
+#                       proc_map_lst = * <proc_map>
+#
+#                       proc_map     = <string> ':' <command> | <string>     '~' |
+#                                      '*'      ':' <command> | '*'          '~'
+#
+#                       string       = '"' 'sequence of characters' '"'
+#
+#                       command      = command is executed through '$SHELL -c' and
+#                                      follows valid shell syntax. if the $SHELL environment
+#                                      variable is not set, it will default to '/bin/bash'.
+#                                      when bash is used, the ';' delimeter can be specified
+#                                      to chain commands.
+#
+#                                      to allow a command to extend into multiple lines,
+#                                      prepend '\' at the end of the previous line.
+#
+#                                      an EOL character signifies the end of the bind.
+#
+#                       ->           = keypress is not consumed by skhd
+#
+#                       *            = matches every application not specified in <proc_map_lst>
+#
+#                       ~            = application is unbound and keypress is forwarded per usual, when specified in a <proc_map>
+#
+#  NOTE(koekeishiya): A mode is declared according to the following rules:
+#
+#                       mode_decl = '::' <name> '@' ':' <command> | '::' <name> ':' <command> |
+#                                   '::' <name> '@'               | '::' <name>
+#
+#                       name      = desired name for this mode,
+#
+#                       @         = capture keypresses regardless of being bound to an action
+#
+#                       command   = command is executed through '$SHELL -c' and
+#                                   follows valid shell syntax. if the $SHELL environment
+#                                   variable is not set, it will default to '/bin/bash'.
+#                                   when bash is used, the ';' delimeter can be specified
+#                                   to chain commands.
+#
+#                                   to allow a command to extend into multiple lines,
+#                                   prepend '\' at the end of the previous line.
+#
+#                                   an EOL character signifies the end of the bind.
+
+# add an on_enter command to the default mode
+# :: default : yabai -m config active_window_border_color 0xff775759
+#
+# defines a new mode 'test' with an on_enter command, that captures keypresses
+# :: test @ : yabai -m config active_window_border_color 0xff24ccaa
+#
+# from 'default' mode, activate mode 'test'
+# cmd - x ; test
+#
+# from 'test' mode, activate mode 'default'
+# test < cmd - x ; default
+#
+# launch a new terminal instance when in either 'default' or 'test' mode
+# default, test < cmd - return : open -na /Applications/Terminal.app
+
+# application specific bindings
+#
+# cmd - n [
+#     "kitty"       : echo "hello kitty"
+#     *             : echo "hello everyone"
+#     "qutebrowser" : echo "hello qutebrowser"
+#     "terminal"    ~
+#     "finder"      : false
+# ]
+
+# specify a file that should be included as an additional config-file.
+# treated as an absolutepath if the filename begins with '/' otherwise
+# the file is relative to the path of the config-file it was loaded from.
+#
+# .load "/Users/Koe/.config/partial_skhdrc"
+# .load "partial_skhdrc"
+
+# prevent skhd from monitoring events for specific applications.
+#
+# .blacklist [
+#    "kitty"
+#    "terminal"
+#    "qutebrowser"
+# ]
+
+# =============================================================
+#  yabai keymap  —  マウスなしで全ウィンドウ操作
+#  alt+/ でチートシート表示
+#
+#  移動系は全部 hjkl（矢印キーも同じ動作でエイリアス）
+#    alt              + hjkl : フォーカス移動
+#    shift + alt      + hjkl : ウィンドウを動かす（floatはpx移動）
+#    ctrl  + alt      + hjkl : リサイズ
+#    ctrl+shift+alt   + hjkl : warp（ツリーに挿し直す）
+# =============================================================
+
+
+# ---- 1. フォーカス移動 (alt + hjkl / 矢印) ----
+alt - h : ~/.config/yabai/win.sh focus west
+alt - j : ~/.config/yabai/win.sh focus south
+alt - k : ~/.config/yabai/win.sh focus north
+alt - l : ~/.config/yabai/win.sh focus east
+
+alt - left  : ~/.config/yabai/win.sh focus west
+alt - down  : ~/.config/yabai/win.sh focus south
+alt - up    : ~/.config/yabai/win.sh focus north
+alt - right : ~/.config/yabai/win.sh focus east
+
+# 直前のウィンドウ / スペース内を巡回
+alt - tab         : yabai -m window --focus recent
+shift + alt - tab : yabai -m window --focus next || yabai -m window --focus first
+
+# ---- 2. ウィンドウを動かす (shift + alt + hjkl / 矢印) ----
+shift + alt - h : ~/.config/yabai/win.sh move west
+shift + alt - j : ~/.config/yabai/win.sh move south
+shift + alt - k : ~/.config/yabai/win.sh move north
+shift + alt - l : ~/.config/yabai/win.sh move east
+
+shift + alt - left  : ~/.config/yabai/win.sh move west
+shift + alt - down  : ~/.config/yabai/win.sh move south
+shift + alt - up    : ~/.config/yabai/win.sh move north
+shift + alt - right : ~/.config/yabai/win.sh move east
+
+# ---- 3. リサイズ (ctrl + alt + hjkl / 矢印) ----
+ctrl + alt - h : ~/.config/yabai/win.sh resize west
+ctrl + alt - j : ~/.config/yabai/win.sh resize south
+ctrl + alt - k : ~/.config/yabai/win.sh resize north
+ctrl + alt - l : ~/.config/yabai/win.sh resize east
+
+ctrl + alt - left  : ~/.config/yabai/win.sh resize west
+ctrl + alt - down  : ~/.config/yabai/win.sh resize south
+ctrl + alt - up    : ~/.config/yabai/win.sh resize north
+ctrl + alt - right : ~/.config/yabai/win.sh resize east
+
+# ---- 4. warp（ツリーに挿し直す / floatは大きく移動） ----
+ctrl + shift + alt - h : ~/.config/yabai/win.sh warp west
+ctrl + shift + alt - j : ~/.config/yabai/win.sh warp south
+ctrl + shift + alt - k : ~/.config/yabai/win.sh warp north
+ctrl + shift + alt - l : ~/.config/yabai/win.sh warp east
+
+# ---- 5. レイアウト操作 ----
+alt - f           : yabai -m window --toggle zoom-fullscreen
+shift + alt - f   : yabai -m window --toggle native-fullscreen
+alt - t           : yabai -m window --toggle float ; yabai -m window --grid 6:6:1:1:4:4
+shift + alt - t   : yabai -m window --toggle float --grid 4:4:1:1:2:2
+alt - c           : yabai -m window --grid 6:6:1:1:4:4
+alt - m           : yabai -m window --grid 1:1:0:0:1:1
+alt - e           : yabai -m window --toggle split
+alt - r           : yabai -m space --rotate 90
+shift + alt - y   : yabai -m space --mirror y-axis
+shift + alt - x   : yabai -m space --mirror x-axis
+shift + alt - 0   : yabai -m space --balance
+alt - s           : yabai -m window --toggle sticky
+
+# ウィンドウを閉じる（誤爆防止で shift+alt）
+shift + alt - q : yabai -m window --close
+
+# ---- 6. スペース（SIP有効なので macOS 標準の ctrl-N に委譲） ----
+alt - 1 : skhd -k "ctrl - 1"
+alt - 2 : skhd -k "ctrl - 2"
+alt - 3 : skhd -k "ctrl - 3"
+alt - 4 : skhd -k "ctrl - 4"
+
+shift + alt - 1 : yabai -m window --space 1 ; skhd -k "ctrl - 1"
+shift + alt - 2 : yabai -m window --space 2 ; skhd -k "ctrl - 2"
+shift + alt - 3 : yabai -m window --space 3 ; skhd -k "ctrl - 3"
+shift + alt - 4 : yabai -m window --space 4 ; skhd -k "ctrl - 4"
+
+# ---- 7. アプリ起動・ユーティリティ ----
+alt - return  : open -na /Applications/iTerm.app
+alt - 0x2C    : ~/.config/yabai/cheatsheet.sh
+ctrl + alt - r : yabai --restart-service
+ctrl + alt - s : skhd -r
