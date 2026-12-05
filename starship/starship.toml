@@ -1,0 +1,127 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# 配色（2026-12-05 Tokyo Night → Rosé Pine）。戻すときは "tokyo_night" にする
+palette = "rose_pine"
+
+format = """
+[░▒▓](os_bg)\
+$os\
+[](bg:accent fg:os_bg)\
+$directory\
+[](fg:accent bg:git_bg)\
+$git_branch\
+$git_status\
+[](fg:git_bg bg:lang_bg)\
+$nodejs\
+$bun\
+$rust\
+$golang\
+$php\
+[](fg:lang_bg bg:time_bg)\
+$time\
+[ ](fg:time_bg)\
+\n$character"""
+
+[directory]
+style = "fg:dir_fg bg:accent"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = " "
+"Pictures" = " "
+
+[git_branch]
+symbol = ""
+style = "bg:git_bg"
+format = '[[ $symbol $branch ](fg:accent bg:git_bg)]($style)'
+
+[git_status]
+style = "bg:git_bg"
+format = '[[($all_status$ahead_behind )](fg:accent bg:git_bg)]($style)'
+
+[nodejs]
+symbol = ""
+style = "bg:lang_bg"
+format = '[[ $symbol ($version) ](fg:accent bg:lang_bg)]($style)'
+
+[bun]
+symbol = ""
+style = "bg:lang_bg"
+format = '[[ $symbol ($version) ](fg:accent bg:lang_bg)]($style)'
+
+[rust]
+symbol = ""
+style = "bg:lang_bg"
+format = '[[ $symbol ($version) ](fg:accent bg:lang_bg)]($style)'
+
+[golang]
+symbol = ""
+style = "bg:lang_bg"
+format = '[[ $symbol ($version) ](fg:accent bg:lang_bg)]($style)'
+
+[php]
+symbol = ""
+style = "bg:lang_bg"
+format = '[[ $symbol ($version) ](fg:accent bg:lang_bg)]($style)'
+
+[time]
+disabled = false
+time_format = "%R" # Hour:Minute Format
+style = "bg:time_bg"
+format = '[[  $time ](fg:time_fg bg:time_bg)]($style)'
+
+[os]
+style = "bg:os_bg fg:os_fg"
+format = "[ $symbol ]($style)"
+disabled = false
+
+[os.symbols]
+Windows = "󰍲"
+Ubuntu = "󰕈"
+SUSE = ""
+Raspbian = "󰐿"
+Mint = "󰣭"
+Macos = "󰀵"
+Manjaro = ""
+Linux = "󰌽"
+Gentoo = "󰣨"
+Fedora = "󰣛"
+Alpine = ""
+Amazon = ""
+Android = ""
+AOSC = ""
+Arch = "󰣇"
+Artix = "󰣇"
+EndeavourOS = ""
+CentOS = ""
+Debian = "󰣚"
+Redhat = "󱄛"
+RedHatEnterprise = "󱄛"
+Pop = ""
+
+# ===== 配色 =====
+# Rosé Pine（WezTerm・nvim とそろえる）
+[palettes.rose_pine]
+os_bg = "#ebbcba"    # rose
+os_fg = "#191724"    # base
+accent = "#c4a7e7"   # iris（ディレクトリの背景、git・言語の文字）
+dir_fg = "#191724"   # base
+git_bg = "#403d52"   # highlight med
+lang_bg = "#26233a"  # overlay
+time_bg = "#1f1d2e"  # surface
+time_fg = "#908caa"  # subtle
+
+# 元の Tokyo Night プリセットの色
+[palettes.tokyo_night]
+os_bg = "#a3aed2"
+os_fg = "#090c0c"
+accent = "#769ff0"
+dir_fg = "#e3e5e5"
+git_bg = "#394260"
+lang_bg = "#212736"
+time_bg = "#1d2230"
+time_fg = "#a0a9cb"
