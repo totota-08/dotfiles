@@ -21,10 +21,22 @@ cp ~/.yabairc yabai/yabairc
 cp ~/.skhdrc skhd/skhdrc
 
 git add -A
-if git diff --cached --quiet; then
-  echo "変更なし"
-  exit 0
+if ! git diff --cached --quiet; then
+  # 増えた行に秘密情報（APIキー・トークン・パスワード）っぽいものがあれば上げない
+  if git diff --cached -U0 | grep '^+' | grep -v '^+++' \
+     | grep -Eiq '(api[_-]?key|secret|token|passw(or)?d)[[:space:]]*[=:]|sk-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}'; then
+    git reset -q
+    echo "秘密情報っぽい行があるので上げなかった（~/dev/dotfiles で git diff を確認）" >&2
+    exit 2
+  fi
+  git commit -q -m "設定を同期 $(date '+%Y-%m-%d %H:%M')"
 fi
-git commit -q -m "設定を同期 $(date '+%Y-%m-%d %H:%M')"
-[ "${1:-}" = "--no-push" ] || git push -q
-git log -1 --oneline
+
+[ "${1:-}" = "--no-push" ] && { git log -1 --oneline; exit 0; }
+# まだ上げていないコミットがあれば push（前回ネットが無くて失敗した分もここで上がる）
+if [ -n "$(git log --oneline '@{u}..HEAD')" ]; then
+  git push -q
+  git log -1 --oneline
+else
+  echo "変更なし"
+fi

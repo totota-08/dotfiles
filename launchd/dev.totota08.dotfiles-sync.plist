@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>dev.totota08.dotfiles-sync</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/hikitatomoya/dev/dotfiles/auto-sync.sh</string>
+  </array>
+  <!-- ここに挙げたファイル・フォルダが変わったら実行 -->
+  <key>WatchPaths</key>
+  <array>
+    <string>/Users/hikitatomoya/.config/wezterm</string>
+    <string>/Users/hikitatomoya/.config/wezterm/wezterm.lua</string>
+    <string>/Users/hikitatomoya/.config/wezterm/media</string>
+    <string>/Users/hikitatomoya/.config/nvim</string>
+    <string>/Users/hikitatomoya/.config/nvim/init.lua</string>
+    <string>/Users/hikitatomoya/.config/nvim/lazy-lock.json</string>
+    <string>/Users/hikitatomoya/.config/nvim/lua/config</string>
+    <string>/Users/hikitatomoya/.config/nvim/lua/plugins</string>
+    <string>/Users/hikitatomoya/.config/starship.toml</string>
+    <string>/Users/hikitatomoya/.config/yabai</string>
+    <string>/Users/hikitatomoya/.yabairc</string>
+    <string>/Users/hikitatomoya/.skhdrc</string>
+  </array>
+  <!-- 見落とし対策で30分おきにも実行（変更がなければ何もしない） -->
+  <key>StartInterval</key>
+  <integer>1800</integer>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>30</integer>
+  <key>StandardOutPath</key>
+  <string>/Users/hikitatomoya/Library/Logs/dotfiles-sync.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/hikitatomoya/Library/Logs/dotfiles-sync.log</string>
+</dict>
+</plist>
