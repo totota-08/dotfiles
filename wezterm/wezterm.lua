@@ -67,12 +67,13 @@ config.font_size = 12.0
 config.window_background_opacity = 0.85
 config.macos_window_background_blur = 20
 
--- 背景に画像を敷く（紫の雲と星）
+-- 背景に画像を敷く（霧の夜の森）
 -- 画像は ~/.config/wezterm/media/ に置く。ここに書いた画像があるときだけ有効。無いあいだは上の透過・ぼかしが効く
--- purple-clouds.jpg はもらった画像そのまま（ぼかしなし）
--- 細かい星で文字が読みにくければ、少しぼかした purple-clouds-blur.jpg に変える
--- 前の星空と山に戻すなら starry-mountain-rosepine.jpg にして brightness を 1.0 に
-local bg_image = wezterm.config_dir .. '/media/purple-clouds.jpg'
+-- misty-forest-night.jpg は Pexels の無料写真（Filip Kvasnak「Misty Nighttime Forest Under a Starry Sky in Slovakia」）
+--   https://www.pexels.com/photo/29836423/
+-- 紫の雲に戻すなら purple-clouds.jpg（ぼかし版は purple-clouds-blur.jpg）
+-- 星空と山に戻すなら starry-mountain-rosepine.jpg にして brightness を 1.0 に
+local bg_image = wezterm.config_dir .. '/media/misty-forest-night.jpg'
 local bg_file = io.open(bg_image, 'r')
 if bg_file then
   bg_file:close()
