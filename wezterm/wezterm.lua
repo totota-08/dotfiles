@@ -69,9 +69,10 @@ config.macos_window_background_blur = 20
 
 -- 背景に画像を敷く（紫の雲と星）
 -- 画像は ~/.config/wezterm/media/ に置く。ここに書いた画像があるときだけ有効。無いあいだは上の透過・ぼかしが効く
--- purple-clouds-blur.jpg は purple-clouds.jpg（元の画像）を少しぼかして、細かい星で文字が読みにくくならないようにしたもの
+-- purple-clouds.jpg はもらった画像そのまま（ぼかしなし）
+-- 細かい星で文字が読みにくければ、少しぼかした purple-clouds-blur.jpg に変える
 -- 前の星空と山に戻すなら starry-mountain-rosepine.jpg にして brightness を 1.0 に
-local bg_image = wezterm.config_dir .. '/media/purple-clouds-blur.jpg'
+local bg_image = wezterm.config_dir .. '/media/purple-clouds.jpg'
 local bg_file = io.open(bg_image, 'r')
 if bg_file then
   bg_file:close()

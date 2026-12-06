@@ -48,7 +48,7 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/dev.totota08.dotfiles-sy
 ## メモ
 
 - WezTerm のペイン操作は Leader 方式（`⌃Q` → `d` 下に分割 / `r` 右に分割 / `hjkl` 移動）
-- 背景画像は `wezterm/media/purple-clouds-blur.jpg`（紫の雲の画像を少しぼかしたもの）。前の星空と山（`starry-mountain-*.jpg`）も同じフォルダにある
+- 背景画像は `wezterm/media/purple-clouds.jpg`（紫の雲、ぼかしなし。少しぼかした版は purple-clouds-blur.jpg）。前の星空と山（`starry-mountain-*.jpg`）も同じフォルダにある
 - nvim は `sudo nvim` で開くと何も保存しない（以前 `~/.local/state/nvim` が root 所有になって壊れたため）
 - nvim のカーソルの残像は smear-cursor.nvim。WezTerm は自作シェーダーを使えないので nvim の中だけ
 - skhd が ⌥←/→ を使っているので、WezTerm の中で ⌥←/→ の単語ジャンプは効かない
