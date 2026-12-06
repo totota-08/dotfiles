@@ -67,20 +67,19 @@ config.font_size = 12.0
 config.window_background_opacity = 0.85
 config.macos_window_background_blur = 20
 
--- 背景に画像を敷く（星空と山）
--- media/ の画像があるときだけ有効。無いあいだは上の透過・ぼかしが効く
--- starry-mountain-rosepine.jpg は、ぼかした画像（starry-mountain-blur.jpg）を Rosé Pine の2色
---   （暗い所 #191724 → 明るい所 #66587c）に染め直したもの。暗さも画像側で調整済み
--- 青い版に戻すなら starry-mountain-blur.jpg にして brightness を 0.18 に
-local bg_image = wezterm.config_dir .. '/media/starry-mountain-rosepine.jpg'
+-- 背景に画像を敷く（紫の雲と星）
+-- 画像は ~/.config/wezterm/media/ に置く。ここに書いた画像があるときだけ有効。無いあいだは上の透過・ぼかしが効く
+-- purple-clouds-blur.jpg は purple-clouds.jpg（元の画像）を少しぼかして、細かい星で文字が読みにくくならないようにしたもの
+-- 前の星空と山に戻すなら starry-mountain-rosepine.jpg にして brightness を 1.0 に
+local bg_image = wezterm.config_dir .. '/media/purple-clouds-blur.jpg'
 local bg_file = io.open(bg_image, 'r')
 if bg_file then
   bg_file:close()
   config.background = {
     {
       source = { File = bg_image },
-      -- 文字が読みにくければ下げる（0.8 など）、画像を見せたければ上げる（1.3 など）
-      hsb = { brightness = 1.0 },
+      -- 文字が読みにくければ下げる（0.3 など）、画像をもっと見せたければ上げる（0.6 など）
+      hsb = { brightness = 0.4 },
       opacity = 0.9,
       -- ペインを切り替えても画像が動かないように固定、中央合わせ
       attachment = 'Fixed',
